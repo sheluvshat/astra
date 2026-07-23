@@ -6,8 +6,6 @@ services:
     image: astra-agency
     container_name: astra-agency
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     environment:
       NODE_ENV: production
       # Optional — form leads are forwarded to Telegram when both are set.
