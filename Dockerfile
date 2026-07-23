@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ------------------------------------------------------------------
-# Astra Agency — production image (Next.js standalone output)
+# Astra Agency вЂ” production image (Next.js standalone output)
 # Multi-stage: deps -> builder -> runner. Final image ships only the
 # minimal runtime + prebuilt server.
 # ------------------------------------------------------------------
