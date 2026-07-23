@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ASTRA AGENCY — Design tokens (monochrome / silver, editorial)
+   ============================================================ */
+@theme {
+  /* Neutrals — near-black base, silver-white ink */
+  --color-ink-0: #060608;   /* page background */
+  --color-ink-1: #0b0c0f;   /* raised background */
+  --color-ink-2: #111318;   /* surface / cards */
+  --color-ink-3: #171a20;   /* hover surface */
+
+  --color-fg:      #f5f6f8; /* primary text (silver-white) */
+  --color-fg-dim:  #aab0ba; /* secondary text */
+  --color-fg-mute: #6a7079; /* tertiary / labels */
+
+  --color-line:        rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+
+  --color-silver:  #d7dbe2; /* metallic highlight */
+
+  /* Fonts (wired to next/font variables in layout.tsx) */
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Fluid type scale */
+  --text-display: clamp(2.9rem, 1.4rem + 6.6vw, 8rem);
+  --text-h2:      clamp(2rem, 1.2rem + 3.4vw, 4.25rem);
+  --text-h3:      clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  --text-lead:    clamp(1.05rem, 0.98rem + 0.5vw, 1.35rem);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container: 1240px;
+}
+
+/* ---------- Base ---------- */
+* { border-color: var(--color-line); }
+
+html {
+  background: var(--color-ink-0);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Lenis handles smooth scroll; keep native fallback off to avoid double easing */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "cv01";
+}
+
+::selection { background: var(--color-fg); color: var(--color-ink-0); }
+
+:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink-0); }
+::-webkit-scrollbar-thumb { background: #23262d; border-radius: 10px; border: 3px solid var(--color-ink-0); }
+::-webkit-scrollbar-thumb:hover { background: #2f333c; }
+
+/* ---------- Utilities ---------- */
+.u-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+
+.u-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-fg-mute);
+}
+
+/* Silver metallic text (used sparingly for brand accents) */
+.u-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #d7dbe2 42%, #9aa0ab 60%, #eef1f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Hairline that fades at the edges */
+.u-hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--color-line-strong) 15%, var(--color-line-strong) 85%, transparent); border: 0; }
+
+/* Fine dotted coordinate grid backdrop */
+.u-grid-bg {
+  background-image: radial-gradient(circle at center, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+
+.u-noise::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.028; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Site-wide ambient background drift */
+@keyframes ambient-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(7vw, 6vh) scale(1.18); }
+  100% { transform: translate(-4vw, 3vh) scale(0.92); }
+}
+@keyframes ambient-b {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-6vw, -5vh) scale(1.12); }
+  100% { transform: translate(5vw, -3vh) scale(1); }
+}
+@keyframes ambient-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.ambient-orb { position: absolute; border-radius: 9999px; filter: blur(90px); will-change: transform; }
+.ambient-a { animation: ambient-a 26s ease-in-out infinite alternate; }
+.ambient-b { animation: ambient-b 32s ease-in-out infinite alternate; }
+.ambient-core { animation: ambient-pulse 9s ease-in-out infinite; }
+
+@keyframes astra-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: astra-marquee 38s linear infinite; }
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none !important; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

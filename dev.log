@@ -1,0 +1,22 @@
+﻿
+> astra@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.11 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.107:3000
+- Environments: .env
+✓ Ready in 822ms
+node.exe : ⚠ Slow filesystem detected. The benchmark took 205ms. If D:\AstraAgency -v6\astra\.next/dev is a network 
+drive, consider moving it to a local folder.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (⚠ Slow filesyst...a local folder.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+See more: https://nextjs.org/docs/app/guides/local-development
+
+ GET / 200 in 1151ms (next.js: 218ms, application-code: 932ms)
+ GET / 200 in 1154ms (next.js: 818ms, application-code: 336ms)
+ GET / 200 in 135ms (next.js: 3ms, application-code: 132ms)
