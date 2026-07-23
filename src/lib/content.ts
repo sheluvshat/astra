@@ -213,8 +213,8 @@ export const WHY = [
 /* TODO: replace with real contacts */
 export const CONTACTS = {
   email: "astraagencykg@gmail.com",
-  telegram: "https://t.me/",
-  whatsapp: "https://wa.me/",
-  instagram: "https://instagram.com/",
+  telegram: "https://t.me/sheluvshat",
+  whatsapp: "https://wa.me/996999888558",
+  instagram: "https://instagram.com/astra_agency_kg",
   location: "Работаем удалённо · GMT+3",
 };

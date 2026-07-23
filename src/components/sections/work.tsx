@@ -37,9 +37,6 @@ export function Work() {
             </h2>
           </div>
           {/* TODO: replace placeholder cases in src/lib/content.ts with real projects */}
-          <p className="max-w-xs text-sm text-fg-mute">
-            Ниже — примеры направлений. Замените на реальные кейсы, визуалы и метрики.
-          </p>
         </div>
 
         <div ref={wrap} className="relative mt-14" onMouseMove={reduced ? undefined : onMove}>

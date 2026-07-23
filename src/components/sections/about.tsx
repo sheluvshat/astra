@@ -14,7 +14,7 @@ export function About() {
         <Reveal>
           <h2 className="text-[length:var(--text-h2)] font-semibold leading-[1.02] tracking-[-0.03em]">
             Одна команда.<br />
-            <span className="text-fg-mute">Вся digital-система</span><br />
+            <span className="text-fg-mute">Вся цифровая-система</span><br />
             вашего бизнеса.
           </h2>
         </Reveal>
