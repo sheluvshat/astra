@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/ui/reveal";
 import { MaskText } from "@/components/ui/mask-text";
 import { DrawLine } from "@/components/ui/draw-line";
+import { Parallax } from "@/components/ui/parallax";
 
 const PIPELINE = ["Strategy", "Brand", "Digital", "Content", "Marketing", "Growth"];
 
@@ -19,6 +20,7 @@ export function About() {
           <MaskText delay={0.16}>вашего бизнеса.</MaskText>
         </h2>
 
+        <Parallax amount={34} className="flex flex-col justify-end">
         <Reveal delay={0.1} className="flex flex-col justify-end gap-8">
           <p className="text-[length:var(--text-lead)] text-fg-dim">
             Пока вы развиваете компанию, Astra берёт на себя всё остальное: сайт, бренд, контент,
@@ -38,6 +40,7 @@ export function About() {
             </ul>
           </div>
         </Reveal>
+        </Parallax>
       </div>
     </section>
   );

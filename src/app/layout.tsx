@@ -3,7 +3,9 @@ import { Manrope, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { AmbientBackground } from "@/components/ambient-background";
-import { GlobalConstellation } from "@/components/global-constellation";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { MobileCTA } from "@/components/ui/mobile-cta";
+import { Preloader } from "@/components/preloader";
 
 const display = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -66,9 +68,11 @@ export default function RootLayout({
       className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
     >
       <body className="bg-ink-0 text-fg min-h-dvh">
+        <Preloader />
+        <ScrollProgress />
         <AmbientBackground />
-        <GlobalConstellation />
         <SmoothScroll>{children}</SmoothScroll>
+        <MobileCTA />
       </body>
     </html>
   );

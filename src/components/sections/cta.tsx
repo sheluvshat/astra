@@ -52,7 +52,7 @@ export function CTA() {
     <section id="contact" className="scroll-mt-24 border-t border-line py-24 md:py-40">
       <div className="u-container">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-fg-mute">(06)</span>
+          <span className="font-mono text-xs text-fg-mute">(08)</span>
           <span className="u-kicker">Let’s talk</span>
         </div>
 

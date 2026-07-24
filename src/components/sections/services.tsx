@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SERVICES } from "@/lib/content";
 import { IconArrow } from "@/components/icons";
 import { MaskText } from "@/components/ui/mask-text";
+import { Parallax } from "@/components/ui/parallax";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -99,9 +100,11 @@ export function Services() {
           <div className="hidden lg:block">
             <div className="sticky top-28">
               <div className="relative overflow-hidden rounded-2xl border border-line bg-ink-1 p-8">
-                <span className="pointer-events-none absolute -right-4 -top-10 font-display text-[10rem] font-bold leading-none text-white/[0.03]">
-                  {svc.index}
-                </span>
+                <Parallax amount={28} className="pointer-events-none absolute -right-4 -top-10">
+                  <span className="font-display text-[10rem] font-bold leading-none text-white/[0.03]">
+                    {svc.index}
+                  </span>
+                </Parallax>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={svc.id}
