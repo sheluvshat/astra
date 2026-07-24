@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { PROCESS } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
+import { MaskText } from "@/components/ui/mask-text";
 
 export function Process() {
   const ref = useRef<HTMLDivElement>(null);
@@ -20,7 +21,8 @@ export function Process() {
             <span className="u-kicker">Process / How we work</span>
           </div>
           <h2 className="mt-8 text-[length:var(--text-h2)] font-semibold tracking-[-0.03em]">
-            От идеи<br />до роста.
+            <MaskText>От идеи</MaskText>
+            <MaskText delay={0.08}>до роста.</MaskText>
           </h2>
           <p className="mt-6 max-w-sm text-fg-dim">
             Прозрачный путь, где вы согласуете ключевые этапы, а рутину и координацию берём на себя.

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SERVICES } from "@/lib/content";
 import { IconArrow } from "@/components/icons";
+import { MaskText } from "@/components/ui/mask-text";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -21,7 +22,8 @@ export function Services() {
         </div>
 
         <h2 className="mt-8 max-w-[14ch] text-[length:var(--text-h2)] font-semibold tracking-[-0.03em]">
-          Шесть направлений.<br />Одна система.
+          <MaskText>Шесть направлений.</MaskText>
+          <MaskText delay={0.08}>Одна система.</MaskText>
         </h2>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">

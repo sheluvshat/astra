@@ -1,4 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
+import { MaskText } from "@/components/ui/mask-text";
+import { DrawLine } from "@/components/ui/draw-line";
 
 const PIPELINE = ["Strategy", "Brand", "Digital", "Content", "Marketing", "Growth"];
 
@@ -11,13 +13,11 @@ export function About() {
       </div>
 
       <div className="mt-10 grid gap-14 md:grid-cols-[1.3fr_1fr] md:gap-20">
-        <Reveal>
-          <h2 className="text-[length:var(--text-h2)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            Одна команда.<br />
-            <span className="text-fg-mute">Вся цифровая-система</span><br />
-            вашего бизнеса.
-          </h2>
-        </Reveal>
+        <h2 className="text-[length:var(--text-h2)] font-semibold leading-[1.02] tracking-[-0.03em]">
+          <MaskText>Одна команда.</MaskText>
+          <MaskText delay={0.08} className="text-fg-mute">Вся цифровая-система</MaskText>
+          <MaskText delay={0.16}>вашего бизнеса.</MaskText>
+        </h2>
 
         <Reveal delay={0.1} className="flex flex-col justify-end gap-8">
           <p className="text-[length:var(--text-lead)] text-fg-dim">
@@ -27,7 +27,7 @@ export function About() {
           </p>
 
           <div>
-            <div className="mb-4 h-px w-full bg-line" />
+            <DrawLine className="mb-4" />
             <ul className="flex flex-wrap items-center gap-x-2 gap-y-3">
               {PIPELINE.map((p, i) => (
                 <li key={p} className="flex items-center gap-2">

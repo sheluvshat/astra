@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import { CASES } from "@/lib/content";
 import { IconArrowUpRight } from "@/components/icons";
+import { MaskText } from "@/components/ui/mask-text";
 
 export function Work() {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -33,7 +34,8 @@ export function Work() {
               <span className="u-kicker">Selected Work</span>
             </div>
             <h2 className="mt-8 max-w-[16ch] text-[length:var(--text-h2)] font-semibold tracking-[-0.03em]">
-              Работы, которые<br />работают на бизнес.
+              <MaskText>Работы, которые</MaskText>
+              <MaskText delay={0.08}>работают на бизнес.</MaskText>
             </h2>
           </div>
           {/* TODO: replace placeholder cases in src/lib/content.ts with real projects */}

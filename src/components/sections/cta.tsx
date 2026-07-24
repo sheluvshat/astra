@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Reveal } from "@/components/ui/reveal";
+import { MaskText } from "@/components/ui/mask-text";
 import { CONTACTS } from "@/lib/content";
 import { IconTelegram, IconWhatsApp, IconMail } from "@/components/icons";
 
@@ -58,8 +59,9 @@ export function CTA() {
         <div className="mt-8 grid gap-14 md:grid-cols-[1.1fr_0.9fr] md:gap-20">
           <Reveal>
             <h2 className="text-[length:var(--text-h2)] font-semibold leading-[1.02] tracking-[-0.03em]">
-              Ваш бизнес может<br />выглядеть сильнее.<br />
-              <span className="text-fg-mute">Давайте это исправим.</span>
+              <MaskText>Ваш бизнес может</MaskText>
+              <MaskText delay={0.08}>выглядеть сильнее.</MaskText>
+              <MaskText delay={0.16} className="text-fg-mute">Давайте это исправим.</MaskText>
             </h2>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">

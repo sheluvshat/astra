@@ -1,5 +1,6 @@
 import { WHY } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
+import { MaskText } from "@/components/ui/mask-text";
 
 const WITHOUT = [
   "5–10 разных подрядчиков",
@@ -23,7 +24,7 @@ export function Why() {
           <span className="u-kicker">Why Astra</span>
         </div>
         <h2 className="mt-8 max-w-[18ch] text-[length:var(--text-h2)] font-semibold tracking-[-0.03em]">
-          Одна команда вместо десяти подрядчиков.
+          <MaskText>Одна команда вместо десяти подрядчиков.</MaskText>
         </h2>
 
         {/* Comparison */}
