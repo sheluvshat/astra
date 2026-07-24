@@ -70,7 +70,7 @@ export function CTA() {
               <a href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
                 <IconWhatsApp width={17} height={17} /> WhatsApp
               </a>
-              <a href={`mailto:${CONTACTS.email}`} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
+              <a href={CONTACTS.emailUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
                 <IconMail width={17} height={17} /> {CONTACTS.email}
               </a>
             </div>

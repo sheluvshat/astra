@@ -19,7 +19,7 @@ export function Footer() {
                 { Icon: IconTelegram, href: CONTACTS.telegram, label: "Telegram" },
                 { Icon: IconWhatsApp, href: CONTACTS.whatsapp, label: "WhatsApp" },
                 { Icon: IconInstagram, href: CONTACTS.instagram, label: "Instagram" },
-                { Icon: IconMail, href: `mailto:${CONTACTS.email}`, label: "E-mail" },
+                { Icon: IconMail, href: CONTACTS.emailUrl, label: "E-mail" },
               ].map(({ Icon, href, label }) => (
                 <a
                   key={label}
@@ -49,7 +49,7 @@ export function Footer() {
           <div>
             <span className="u-kicker">Контакты</span>
             <ul className="mt-5 flex flex-col gap-3 text-sm text-fg-dim">
-              <li><a href={`mailto:${CONTACTS.email}`} className="transition-colors hover:text-fg">{CONTACTS.email}</a></li>
+              <li><a href={CONTACTS.emailUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-fg">{CONTACTS.email}</a></li>
               <li><a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-fg">Telegram</a></li>
               <li className="text-fg-mute">{CONTACTS.location}</li>
             </ul>

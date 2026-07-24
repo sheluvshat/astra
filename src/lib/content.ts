@@ -232,9 +232,12 @@ export const FAQ: Faq[] = [
   { q: "Работаете с нашей нишей?", a: "Да, работаем со всеми нишами — от услуг и товарки до онлайн-образования, B2B и производства. Подход всегда адаптируем под вашу специфику: на брифе разберём задачи именно вашего бизнеса." },
 ];
 
-/* TODO: replace with real contacts */
+const EMAIL = "astraagencykg@gmail.com";
+
 export const CONTACTS = {
-  email: "astraagencykg@gmail.com",
+  email: EMAIL,
+  // Opens Gmail compose in the browser (works without a configured desktop mail app)
+  emailUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`,
   telegram: "https://t.me/sheluvshat",
   whatsapp: "https://wa.me/996999888558",
   instagram: "https://instagram.com/astra_agency_kg",
