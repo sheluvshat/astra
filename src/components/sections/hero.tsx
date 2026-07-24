@@ -18,11 +18,11 @@ export function Hero() {
     <section id="top" className="u-noise relative flex min-h-dvh flex-col justify-center overflow-hidden pt-28 pb-16">
       {/* Interactive constellation backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute inset-0 opacity-70">
+        <div className="absolute inset-0 opacity-90">
           <Constellation />
         </div>
         {/* vignette so type stays legible */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,transparent,var(--color-ink-0)_78%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_45%,transparent,var(--color-ink-0)_88%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-0 to-transparent" />
       </div>
 

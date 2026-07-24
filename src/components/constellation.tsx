@@ -26,13 +26,13 @@ export function Constellation() {
     let points: P[] = [];
 
     function build() {
-      const count = Math.min(90, Math.floor((W * H) / (dpr * dpr) / 14000));
+      const count = Math.min(150, Math.floor((W * H) / (dpr * dpr) / 9000));
       points = Array.from({ length: count }, () => ({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.12 * dpr,
-        vy: (Math.random() - 0.5) * 0.12 * dpr,
-        r: (Math.random() * 1.1 + 0.4) * dpr,
+        vx: (Math.random() - 0.5) * 0.14 * dpr,
+        vy: (Math.random() - 0.5) * 0.14 * dpr,
+        r: (Math.random() * 1.4 + 0.7) * dpr,
       }));
     }
 
@@ -46,7 +46,7 @@ export function Constellation() {
 
     function frame() {
       ctx!.clearRect(0, 0, W, H);
-      const link = 130 * dpr;
+      const link = 165 * dpr;
 
       for (const p of points) {
         if (!reduced) {
@@ -63,9 +63,9 @@ export function Constellation() {
           const dx = a.x - b.x, dy = a.y - b.y;
           const d = Math.hypot(dx, dy);
           if (d < link) {
-            const alpha = (1 - d / link) * 0.16;
-            ctx!.strokeStyle = `rgba(215,219,226,${alpha})`;
-            ctx!.lineWidth = 1;
+            const alpha = (1 - d / link) * 0.32;
+            ctx!.strokeStyle = `rgba(219,223,230,${alpha})`;
+            ctx!.lineWidth = 1.2 * dpr;
             ctx!.beginPath();
             ctx!.moveTo(a.x, a.y);
             ctx!.lineTo(b.x, b.y);
@@ -80,7 +80,7 @@ export function Constellation() {
         const d = Math.hypot(dx, dy);
         const near = d < 170 * dpr;
         ctx!.beginPath();
-        ctx!.fillStyle = near ? "rgba(245,246,248,0.95)" : "rgba(215,219,226,0.5)";
+        ctx!.fillStyle = near ? "rgba(245,246,248,0.98)" : "rgba(222,226,233,0.75)";
         ctx!.arc(p.x, p.y, near ? p.r * 1.6 : p.r, 0, Math.PI * 2);
         ctx!.fill();
         if (near) {

@@ -55,7 +55,7 @@ export function Nav() {
             <Magnetic strength={0.25}>
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-fg/60 hover:bg-white/[0.03]"
+                className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-fg hover:bg-white/[0.06] hover:shadow-[0_10px_32px_-12px_rgba(215,219,226,0.5)]"
               >
                 Обсудить проект
               </Link>

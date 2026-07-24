@@ -83,7 +83,7 @@ export function CTA() {
               <button
                 type="submit"
                 disabled={loading}
-                className="group mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-fg px-7 py-4 font-medium text-ink-0 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="group mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-fg px-7 py-4 font-medium text-ink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_44px_-10px_rgba(215,219,226,0.6)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none"
               >
                 {loading ? "Отправляем…" : "Отправить заявку"}
                 {loading ? (
