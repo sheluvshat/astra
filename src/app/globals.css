@@ -25,7 +25,7 @@
   --font-mono:    var(--font-jetbrains), ui-monospace, monospace;
 
   /* Fluid type scale */
-  --text-display: clamp(2.9rem, 1.4rem + 6.6vw, 8rem);
+  --text-display: clamp(2.4rem, 1.4rem + 6.6vw, 8rem);
   --text-h2:      clamp(2rem, 1.2rem + 3.4vw, 4.25rem);
   --text-h3:      clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
   --text-lead:    clamp(1.05rem, 0.98rem + 0.5vw, 1.35rem);
@@ -38,6 +38,12 @@
 }
 
 /* ---------- Base ---------- */
+:root {
+  /* Hero h1 — same fluid slope as --text-display, capped at 4.5rem so the
+     desktop headline keeps its original size while mobile scales down. */
+  --text-hero: clamp(2.4rem, 1.4rem + 6.6vw, 4.5rem);
+}
+
 * { border-color: var(--color-line); }
 
 html {

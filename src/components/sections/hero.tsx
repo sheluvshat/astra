@@ -34,7 +34,7 @@ export function Hero() {
         </motion.div>
 
         {/* Headline */}
-        <h1 className="max-w-[16ch] text-7xl font-semibold leading-[0.98] tracking-[-0.035em]">
+        <h1 className="max-w-[16ch] text-[length:var(--text-hero)] font-semibold leading-[0.98] tracking-[-0.035em] [overflow-wrap:break-word]">
           <motion.span {...rise(0.06)} className="block">Создаём цифровую основу бизнеса,</motion.span>
           <motion.span {...rise(0.14)} className="block">которую невозможно</motion.span>
           <motion.span {...rise(0.22)} className="block u-silver">не&nbsp;заметить.</motion.span>
