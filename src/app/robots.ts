@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE = "https://astra.agency"; // TODO: replace with the real production domain
+const SITE = "https://astra.kg"; // TODO: replace with the real production domain
 
 export default function robots(): MetadataRoute.Robots {
   return {

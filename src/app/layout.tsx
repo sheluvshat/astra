@@ -26,7 +26,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://astra.agency"; // TODO: replace with real production domain
+const SITE_URL = "https://astra.kg"; // TODO: replace with real production domain
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

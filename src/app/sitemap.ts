@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CASES } from "@/lib/content";
 
-const SITE = "https://astra.agency"; // TODO: replace with the real production domain
+const SITE = "https://astra.kg"; // TODO: replace with the real production domain
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

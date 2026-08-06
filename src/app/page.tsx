@@ -13,7 +13,7 @@ import { Footer } from "@/components/sections/footer";
 import { SectionRail } from "@/components/ui/section-rail";
 import { CONTACTS, FAQ } from "@/lib/content";
 
-const SITE = "https://astra.agency"; // TODO: replace with the real production domain
+const SITE = "https://astra.kg"; // TODO: replace with the real production domain
 
 const jsonLd = {
   "@context": "https://schema.org",
