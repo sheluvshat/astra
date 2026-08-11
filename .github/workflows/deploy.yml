@@ -1,0 +1,143 @@
+name: Deploy
+
+# Каждый push в master сначала проверяется, и только потом уезжает на сервер.
+# Запустить вручную можно во вкладке Actions -> Deploy -> Run workflow.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Два деплоя одновременно не пойдут: новый дождётся, пока закончится текущий.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  # ------------------------------------------------------------------
+  # Проверка. Если сборка падает — на сервер ничего не уезжает,
+  # и живой сайт продолжает работать на прошлой версии.
+  # ------------------------------------------------------------------
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Проверка типов
+        run: npx tsc --noEmit
+
+      - name: Линтер
+        run: npm run lint
+
+      - name: Сборка
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+  # ------------------------------------------------------------------
+  # Деплой: подключаемся по SSH и пересобираем контейнер на сервере.
+  # Секреты передаются через env, а не подставляются в текст скрипта.
+  # ------------------------------------------------------------------
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    # Пока секреты не заведены, деплой пропускается, а не падает с ошибкой.
+    env:
+      HAS_SECRETS: ${{ secrets.SSH_HOST != '' && secrets.SSH_USER != '' && secrets.SSH_KEY != '' && secrets.PROJECT_PATH != '' }}
+    steps:
+      - name: Проверка, что секреты заведены
+        run: |
+          if [ "$HAS_SECRETS" = "true" ]; then
+            echo "Секреты на месте — деплоим."
+          else
+            echo "::warning::Секреты деплоя не заданы, публикация пропущена. Settings -> Secrets and variables -> Actions: SSH_HOST, SSH_USER, SSH_KEY, PROJECT_PATH."
+          fi
+
+      - name: Настройка SSH-ключа
+        if: env.HAS_SECRETS == 'true'
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "${SSH_KNOWN_HOSTS:-}" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "SSH_KNOWN_HOSTS не задан — читаем ключ сервера на лету."
+            ssh-keyscan -p "${SSH_PORT:-22}" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Обновление и пересборка на сервере
+        if: env.HAS_SECRETS == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          PROJECT_PATH: ${{ secrets.PROJECT_PATH }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key \
+              -p "${SSH_PORT:-22}" \
+              -o BatchMode=yes \
+              "$SSH_USER@$SSH_HOST" \
+              "PROJECT_PATH='$PROJECT_PATH' bash -se" <<'REMOTE'
+          set -euo pipefail
+
+          cd "$PROJECT_PATH"
+
+          echo "==> Забираем свежий код"
+          git fetch --prune origin
+          # reset вместо pull — переживает любое расхождение веток на сервере.
+          # git clean НЕ вызываем осознанно: он снёс бы .env с токенами.
+          git reset --hard origin/master
+          echo "    сейчас на: $(git log --oneline -1)"
+
+          # На разных серверах команда называется по-разному
+          if docker compose version >/dev/null 2>&1; then
+            DC="docker compose"
+          elif command -v docker-compose >/dev/null 2>&1; then
+            DC="docker-compose"
+          else
+            echo "ОШИБКА: docker compose на сервере не найден" >&2
+            exit 1
+          fi
+
+          echo "==> Пересобираем образ и перезапускаем контейнер"
+          $DC up -d --build
+
+          echo "==> Убираем старые слои образов"
+          docker image prune -f >/dev/null 2>&1 || true
+
+          echo "==> Состояние контейнера"
+          $DC ps
+          REMOTE
+
+      - name: Проверка, что сайт поднялся
+        if: env.HAS_SECRETS == 'true'
+        run: |
+          echo "Ждём, пока контейнер прогреется…"
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 https://astra.kg || echo 000)
+            if [ "$code" = "200" ]; then
+              echo "astra.kg отвечает 200 — деплой прошёл."
+              exit 0
+            fi
+            echo "  попытка $i: код $code, ждём 10 с"
+            sleep 10
+          done
+          echo "Сайт не ответил 200 за две минуты — проверьте логи контейнера на сервере." >&2
+          exit 1
