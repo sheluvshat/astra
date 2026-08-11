@@ -48,7 +48,7 @@ export function Hero() {
 
           <motion.div {...rise(0.4)} className="flex flex-wrap items-center gap-3 md:justify-end">
             <Button href="#contact" variant="primary">Обсудить проект</Button>
-            <Button href="#work" variant="ghost">Смотреть работы</Button>
+            <Button href="#sites" variant="ghost">Смотреть работы</Button>
           </motion.div>
         </div>
       </div>

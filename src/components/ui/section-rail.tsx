@@ -5,14 +5,13 @@ import { useEffect, useState } from "react";
 const SECTIONS = [
   { id: "about", n: "01", label: "Подход" },
   { id: "services", n: "02", label: "Услуги" },
-  { id: "work", n: "03", label: "Работы" },
-  { id: "sites", n: "04", label: "Сайты" },
-  { id: "clients", n: "05", label: "Клиенты" },
-  { id: "process", n: "06", label: "Процесс" },
-  { id: "why", n: "07", label: "Почему" },
-  { id: "testimonials", n: "08", label: "Отзывы" },
-  { id: "faq", n: "09", label: "FAQ" },
-  { id: "contact", n: "10", label: "Контакты" },
+  { id: "sites", n: "03", label: "Сайты" },
+  { id: "clients", n: "04", label: "Клиенты" },
+  { id: "process", n: "05", label: "Процесс" },
+  { id: "why", n: "06", label: "Почему" },
+  { id: "testimonials", n: "07", label: "Отзывы" },
+  { id: "faq", n: "08", label: "FAQ" },
+  { id: "contact", n: "09", label: "Контакты" },
 ];
 
 /**

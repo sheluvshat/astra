@@ -12,6 +12,9 @@ export function Work() {
   const reduced = useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
 
+  // Пустой список — не рисуем заголовок над пустотой
+  const hasCases = CASES.length > 0;
+
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const x = useSpring(mx, { stiffness: 220, damping: 26, mass: 0.5 });
@@ -23,6 +26,8 @@ export function Work() {
     mx.set(e.clientX - r.left);
     my.set(e.clientY - r.top);
   }
+
+  if (!hasCases) return null;
 
   return (
     <section id="work" className="scroll-mt-24 border-t border-line py-24 md:py-40">

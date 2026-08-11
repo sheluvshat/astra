@@ -17,7 +17,7 @@ export function Process() {
         {/* Sticky heading */}
         <div className="md:sticky md:top-28 md:h-fit">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-fg-mute">(06)</span>
+            <span className="font-mono text-xs text-fg-mute">(05)</span>
             <span className="u-kicker">Process / How we work</span>
           </div>
           <h2 className="mt-8 text-[length:var(--text-h2)] font-semibold tracking-[-0.03em]">

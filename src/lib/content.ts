@@ -7,7 +7,7 @@
 export const NAV_LINKS = [
   { label: "Подход", href: "/#about" },
   { label: "Услуги", href: "/#services" },
-  { label: "Работы", href: "/#work" },
+  { label: "Сайты", href: "/#sites" },
   { label: "Клиенты", href: "/#clients" },
   { label: "Процесс", href: "/#process" },
   { label: "Контакты", href: "/#contact" },
@@ -107,85 +107,11 @@ export type CaseStudy = {
   image?: string; // TODO: replace with /public path to a real case visual
 };
 
-// TODO: replace all cases below with real projects, visuals and metrics
-export const CASES: CaseStudy[] = [
-  {
-    id: "case-1",
-    slug: "nova-coffee",
-    title: "Nova Coffee",
-    industry: "HoReCa · сеть кофеен",
-    year: "2025",
-    task: "Переупаковка бренда и запуск сайта с онлайн-заказом.",
-    services: ["Branding", "Web", "Content"],
-    result: "+38% заявок за первый месяц после запуска",
-    overview: "Локальная сеть кофеен хотела выглядеть как современный городской бренд и получать заказы онлайн, а не только через кассу.",
-    challenge: "Разрозненный визуал в точках и соцсетях, отсутствие сайта и понятного пути к заказу.",
-    approach: "Собрали единый бренд, сняли контент для меню и запустили быстрый сайт с онлайн-заказом и интеграцией доставки.",
-    outcomes: [
-      { value: "+38%", label: "заявок за первый месяц" },
-      { value: "×2.4", label: "рост онлайн-заказов" },
-      { value: "3 нед", label: "от старта до запуска" },
-    ],
-    tint: "from-[#20242c] to-[#0c0d10]",
-  },
-  {
-    id: "case-2",
-    slug: "vertex-b2b",
-    title: "Vertex B2B",
-    industry: "B2B · промышленный сервис",
-    year: "2025",
-    task: "Лендинг и performance-кампания под лидогенерацию.",
-    services: ["Web", "Performance", "AI"],
-    result: "Стоимость лида снижена на 41%",
-    overview: "B2B-сервису нужен был управляемый поток квалифицированных заявок вместо разовых обращений.",
-    challenge: "Дорогой трафик и слабая посадочная страница с низкой конверсией в заявку.",
-    approach: "Пересобрали лендинг под оффер, настроили performance-кампании и добавили AI-квалификацию лидов в воронке.",
-    outcomes: [
-      { value: "−41%", label: "стоимость лида" },
-      { value: "+27%", label: "конверсия страницы" },
-      { value: "24/7", label: "AI-квалификация" },
-    ],
-    tint: "from-[#23242a] to-[#0b0c0f]",
-  },
-  {
-    id: "case-3",
-    slug: "lumen-studio",
-    title: "Lumen Studio",
-    industry: "Образование · онлайн-школа",
-    year: "2024",
-    task: "Ребрендинг, видеопродакшн и ведение соцсетей.",
-    services: ["Brand", "Content", "Social"],
-    result: "Конверсия на вебинары выросла в 2,1×",
-    overview: "Онлайн-школе требовался сильный образ и системный контент, чтобы стабильно набирать на вебинары.",
-    challenge: "Бренд выглядел дёшево, контент выходил нерегулярно, охваты падали.",
-    approach: "Провели ребрендинг, поставили видеопродакшн на поток и выстроили контент-систему в соцсетях.",
-    outcomes: [
-      { value: "×2.1", label: "конверсия на вебинары" },
-      { value: "+64%", label: "вовлечённость" },
-      { value: "12+", label: "роликов в месяц" },
-    ],
-    tint: "from-[#1f2128] to-[#0b0c0e]",
-  },
-  {
-    id: "case-4",
-    slug: "atlas-wear",
-    title: "Atlas Wear",
-    industry: "E-commerce · fashion-бренд",
-    year: "2024",
-    task: "Digital-присутствие бренда одежды и контент-система.",
-    services: ["Social", "Content", "Web"],
-    result: "Охваты в соцсетях ×3 за квартал",
-    overview: "Молодому fashion-бренду нужно было заметное digital-присутствие и витрина, отражающая уровень продукта.",
-    challenge: "Слабый визуальный язык и отсутствие системного контента для соцсетей.",
-    approach: "Разработали визуальную систему, сняли лукбук-контент и собрали витрину с акцентом на эстетику бренда.",
-    outcomes: [
-      { value: "×3", label: "охваты за квартал" },
-      { value: "+52%", label: "переходы на витрину" },
-      { value: "1", label: "единый визуальный язык" },
-    ],
-    tint: "from-[#212228] to-[#0c0d0f]",
-  },
-];
+/* Пока реальных кейсов с цифрами нет — список пуст, и секция «Работы»
+   на главной сама себя скрывает (см. sections/work.tsx). Добавите сюда
+   проект — секция вернётся; не забудьте вернуть пункт в NAV_LINKS и в
+   ui/section-rail.tsx. */
+export const CASES: CaseStudy[] = [];
 
 export const getCase = (slug: string) => CASES.find((c) => c.slug === slug);
 
@@ -231,6 +157,18 @@ export const SITES: Site[] = [
     tags: ["Web Design", "Development", "SEO"],
     image: "/work/prompartner-cover.png",
     tint: "from-[#23242a] to-[#0c0d10]",
+  },
+  {
+    name: "Nexus Travel",
+    url: "https://nexustravelkg.com",
+    domain: "nexustravelkg.com",
+    industry: "Travel · приватные туры по Кыргызстану",
+    summary:
+      "Двуязычный сайт туроператора: маршруты с посуточным планом, галерея, цены и бронирование.",
+    headline: "Discover the hidden beauty of Kyrgyzstan",
+    tags: ["Web Design", "Development", "Multilingual"],
+    image: "/work/nexustravel-cover.jpg",
+    tint: "from-[#1e2530] to-[#0b0c0f]",
   },
 ];
 

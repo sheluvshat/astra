@@ -101,7 +101,7 @@ export function Sites() {
     <section id="sites" className="scroll-mt-24 border-t border-line py-24 md:py-40">
       <div className="u-container">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-fg-mute">(04)</span>
+          <span className="font-mono text-xs text-fg-mute">(03)</span>
           <span className="u-kicker">Live Sites</span>
         </div>
 
