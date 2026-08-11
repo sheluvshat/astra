@@ -21,11 +21,30 @@ function ClientCard({ c }: { c: Client }) {
       className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-line bg-ink-1 p-5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-line-strong hover:bg-ink-2"
     >
       <div className="flex items-start gap-3.5">
-        <span
-          aria-hidden
-          className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-gradient-to-br font-display text-[0.8rem] font-semibold tracking-tight text-fg-dim transition-colors duration-500 group-hover:text-fg ${c.tint}`}
-        >
-          {monogram(c.name)}
+        <span className="relative grid h-11 w-11 shrink-0 place-items-center">
+          {/* Brand-coloured halo — the only colour in an otherwise silver grid */}
+          <span
+            aria-hidden
+            className="absolute inset-0 rounded-full opacity-45 blur-[7px] transition-opacity duration-500 group-hover:opacity-90"
+            style={{ background: `radial-gradient(circle, ${c.accent} 0%, transparent 70%)` }}
+          />
+          {c.avatar ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={c.avatar}
+              alt={`Профиль ${c.name}`}
+              className="relative h-11 w-11 rounded-full border border-line-strong object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <span
+              aria-hidden
+              className={`relative grid h-11 w-11 place-items-center rounded-full border bg-gradient-to-br font-display text-[0.8rem] font-semibold tracking-tight text-fg-dim transition-colors duration-500 group-hover:text-fg ${c.tint}`}
+              style={{ borderColor: `${c.accent}59` }}
+            >
+              {monogram(c.name)}
+            </span>
+          )}
         </span>
 
         <div className="min-w-0">

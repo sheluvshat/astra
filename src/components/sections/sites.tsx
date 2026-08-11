@@ -31,7 +31,7 @@ function Preview({ s }: { s: Site }) {
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={s.image}
-            alt={`Скриншот сайта ${s.name}`}
+            alt={`Превью сайта ${s.name}`}
             className="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
             loading="lazy"
           />

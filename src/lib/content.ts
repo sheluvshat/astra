@@ -217,6 +217,7 @@ export const SITES: Site[] = [
       "Сайт логистического оператора: направления, услуги и быстрый расчёт перевозки между Азией, СНГ и Европой.",
     headline: "Грузоперевозки между Азией, СНГ и Европой",
     tags: ["Web Design", "Development", "SEO"],
+    image: "/work/mktandem-cover.jpg",
     tint: "from-[#20242c] to-[#0b0c0f]",
   },
   {
@@ -228,6 +229,7 @@ export const SITES: Site[] = [
       "Каталог промышленных и автомобильных подшипников со склада в Бишкеке: подбор по чертежу и оптовые заявки.",
     headline: "Подшипники в Бишкеке от компании ПромПартнёр",
     tags: ["Web Design", "Development", "SEO"],
+    image: "/work/prompartner-cover.png",
     tint: "from-[#23242a] to-[#0c0d10]",
   },
 ];
@@ -246,7 +248,13 @@ export type Client = {
   followers: string; // formatted for display; Counter animates it
   tags: string[];
   result?: string;
-  tint: string; // monogram avatar gradient
+  /* Brand colour, taken from the profile's own avatar. Used only as a soft
+     glow behind the monogram so the grid keeps the site's monochrome feel. */
+  accent: string;
+  /* Drop a saved profile picture into /public/clients and point here to
+     replace the monogram, e.g. "/clients/dami.jpg". */
+  avatar?: string;
+  tint: string; // monogram gradient
 };
 
 export const CLIENTS: Client[] = [
@@ -256,6 +264,9 @@ export const CLIENTS: Client[] = [
     niche: "Женская одежда и обувь · ЦУМ, Бишкек",
     followers: "52 тыс.",
     tags: ["Target", "Meta Ads"],
+    accent: "#9b9a95",
+    avatar: "/clients/dami_collection_kg.png",
+    
     tint: "from-[#23252c] to-[#0c0d10]",
   },
   {
@@ -264,6 +275,9 @@ export const CLIENTS: Client[] = [
     niche: "Авто из Южной Кореи под ключ · Бишкек",
     followers: "28,6 тыс.",
     tags: ["Target", "Meta Ads"],
+    accent: "#e31e35",
+    avatar: "/clients/encaravto.png",
+    
     tint: "from-[#20242c] to-[#0b0c0f]",
   },
   {
@@ -272,6 +286,9 @@ export const CLIENTS: Client[] = [
     niche: "Медицина · Бишкек",
     followers: "28,4 тыс.",
     tags: ["Target", "SMM"],
+    accent: "#16a34a",
+    avatar: "/clients/ginekolog.kg.png",
+    
     tint: "from-[#212228] to-[#0c0d0f]",
   },
   {
@@ -280,6 +297,9 @@ export const CLIENTS: Client[] = [
     niche: "Японский маникюр и педикюр · Бишкек",
     followers: "14,2 тыс.",
     tags: ["Target", "SMM"],
+    accent: "#d8b26a",
+    avatar: "/clients/mollynails.kg.png",
+    
     tint: "from-[#1f2128] to-[#0b0c0e]",
   },
   {
@@ -288,6 +308,9 @@ export const CLIENTS: Client[] = [
     niche: "Организация предложений руки и сердца · Бишкек",
     followers: "10,6 тыс.",
     tags: ["Target", "Content"],
+    accent: "#dfe3ea",
+    avatar: "/clients/marrymagic_kg.png",
+    
     tint: "from-[#24252b] to-[#0c0d10]",
   },
   {
@@ -296,6 +319,9 @@ export const CLIENTS: Client[] = [
     niche: "Одежда для дома и отдыха · Бишкек",
     followers: "6 421",
     tags: ["Target", "SMM"],
+    accent: "#b9bfca",
+    avatar: "/clients/sen.bishkek.png",
+    
     tint: "from-[#22242a] to-[#0b0c0f]",
   },
   {
@@ -304,6 +330,9 @@ export const CLIENTS: Client[] = [
     niche: "Автомобили на заказ · Бишкек",
     followers: "5 996",
     tags: ["Target", "Meta Ads"],
+    accent: "#d5d9e0",
+    avatar: "/clients/waynare.png",
+    
     tint: "from-[#1e2027] to-[#0b0c0e]",
   },
   {
@@ -312,6 +341,9 @@ export const CLIENTS: Client[] = [
     niche: "Женская одежда, опт и розница · Бишкек",
     followers: "4 594",
     tags: ["Target", "SMM"],
+    accent: "#f0a92c",
+    avatar: "/clients/uletnye_veshy_kg.png",
+    
     tint: "from-[#23242a] to-[#0c0d0f]",
   },
   {
@@ -320,6 +352,8 @@ export const CLIENTS: Client[] = [
     niche: "Детские праздники и фотозоны · Бишкек",
     followers: "3 940",
     tags: ["Target", "Content"],
+    accent: "#e08ab8",
+    avatar: "/clients/skazka_kg.png",
     tint: "from-[#20222a] to-[#0b0c0f]",
   },
   {
@@ -328,15 +362,10 @@ export const CLIENTS: Client[] = [
     niche: "Английский онлайн · IELTS и Business English",
     followers: "1 375",
     tags: ["Target", "SMM"],
+    accent: "#58b39b",
+    avatar: "/clients/english_tutor_mia.png",
+    
     tint: "from-[#1f2027] to-[#0b0c0e]",
-  },
-  {
-    handle: "chistiq_clean",
-    name: "Chistiq",
-    niche: "Профессиональный клининг · Бишкек",
-    followers: "1 134",
-    tags: ["Target", "Meta Ads"],
-    tint: "from-[#22232a] to-[#0c0d10]",
   },
 ];
 
@@ -353,7 +382,7 @@ const TOTAL_AUDIENCE = CLIENTS.reduce((sum, c) => sum + parseFollowers(c.followe
 export const CLIENT_STATS = [
   { value: `${CLIENTS.length}`, label: "проектов в работе" },
   { value: `${Math.round(TOTAL_AUDIENCE / 1000)} тыс.`, label: "совокупная аудитория" },
-  { value: "7", label: "ниш: от медицины до авто" },
+  { value: "6", label: "ниш: от медицины до авто" },
 ] as const;
 
 export type Step = {
