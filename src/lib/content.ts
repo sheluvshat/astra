@@ -8,6 +8,7 @@ export const NAV_LINKS = [
   { label: "Подход", href: "/#about" },
   { label: "Услуги", href: "/#services" },
   { label: "Работы", href: "/#work" },
+  { label: "Клиенты", href: "/#clients" },
   { label: "Процесс", href: "/#process" },
   { label: "Контакты", href: "/#contact" },
 ] as const;
@@ -187,6 +188,173 @@ export const CASES: CaseStudy[] = [
 ];
 
 export const getCase = (slug: string) => CASES.find((c) => c.slug === slug);
+
+/* ============================================================
+   SITES — live websites built by the team. The card links straight
+   to the production site, so there is no detail page to maintain.
+   Drop a screenshot into /public and set `image` to swap the
+   rendered mock preview for a real one.
+   ============================================================ */
+export type Site = {
+  name: string;
+  url: string;
+  domain: string; // shown in the mock address bar
+  industry: string;
+  summary: string;
+  headline: string; // echoes the site's own hero line inside the preview
+  tags: string[];
+  image?: string; // e.g. "/work/mktandem.jpg"
+  tint: string;
+};
+
+export const SITES: Site[] = [
+  {
+    name: "Tandem Company",
+    url: "https://mktandem.com",
+    domain: "mktandem.com",
+    industry: "Международная логистика",
+    summary:
+      "Сайт логистического оператора: направления, услуги и быстрый расчёт перевозки между Азией, СНГ и Европой.",
+    headline: "Грузоперевозки между Азией, СНГ и Европой",
+    tags: ["Web Design", "Development", "SEO"],
+    tint: "from-[#20242c] to-[#0b0c0f]",
+  },
+  {
+    name: "ПромПартнёр",
+    url: "https://prompartner.kg",
+    domain: "prompartner.kg",
+    industry: "B2B · поставка подшипников",
+    summary:
+      "Каталог промышленных и автомобильных подшипников со склада в Бишкеке: подбор по чертежу и оптовые заявки.",
+    headline: "Подшипники в Бишкеке от компании ПромПартнёр",
+    tags: ["Web Design", "Development", "SEO"],
+    tint: "from-[#23242a] to-[#0c0d10]",
+  },
+];
+
+/* ============================================================
+   CLIENTS — accounts run by the in-house performance direction
+   (see SERVICES id "growth" / "social"). Ordered by audience size.
+   `result` is optional: fill it in only with real, verifiable
+   numbers — e.g. result: "−34% цена лида". Cards render fine
+   without it, so leave it out rather than inventing a figure.
+   ============================================================ */
+export type Client = {
+  handle: string; // Instagram handle, without the "@"
+  name: string;
+  niche: string;
+  followers: string; // formatted for display; Counter animates it
+  tags: string[];
+  result?: string;
+  tint: string; // monogram avatar gradient
+};
+
+export const CLIENTS: Client[] = [
+  {
+    handle: "dami_collection_kg",
+    name: "DAMI Collection",
+    niche: "Женская одежда и обувь · ЦУМ, Бишкек",
+    followers: "52 тыс.",
+    tags: ["Target", "Meta Ads"],
+    tint: "from-[#23252c] to-[#0c0d10]",
+  },
+  {
+    handle: "encaravto",
+    name: "Encar-Auto",
+    niche: "Авто из Южной Кореи под ключ · Бишкек",
+    followers: "28,6 тыс.",
+    tags: ["Target", "Meta Ads"],
+    tint: "from-[#20242c] to-[#0b0c0f]",
+  },
+  {
+    handle: "ginekolog.kg",
+    name: "Центр гинекологии",
+    niche: "Медицина · Бишкек",
+    followers: "28,4 тыс.",
+    tags: ["Target", "SMM"],
+    tint: "from-[#212228] to-[#0c0d0f]",
+  },
+  {
+    handle: "mollynails.kg",
+    name: "Molly Nail Studio",
+    niche: "Японский маникюр и педикюр · Бишкек",
+    followers: "14,2 тыс.",
+    tags: ["Target", "SMM"],
+    tint: "from-[#1f2128] to-[#0b0c0e]",
+  },
+  {
+    handle: "marrymagic_kg",
+    name: "Marry Magic",
+    niche: "Организация предложений руки и сердца · Бишкек",
+    followers: "10,6 тыс.",
+    tags: ["Target", "Content"],
+    tint: "from-[#24252b] to-[#0c0d10]",
+  },
+  {
+    handle: "sen.bishkek",
+    name: "SEN",
+    niche: "Одежда для дома и отдыха · Бишкек",
+    followers: "6 421",
+    tags: ["Target", "SMM"],
+    tint: "from-[#22242a] to-[#0b0c0f]",
+  },
+  {
+    handle: "waynare",
+    name: "Waynare Auto",
+    niche: "Автомобили на заказ · Бишкек",
+    followers: "5 996",
+    tags: ["Target", "Meta Ads"],
+    tint: "from-[#1e2027] to-[#0b0c0e]",
+  },
+  {
+    handle: "uletnye_veshy_kg",
+    name: "Улётные вещи",
+    niche: "Женская одежда, опт и розница · Бишкек",
+    followers: "4 594",
+    tags: ["Target", "SMM"],
+    tint: "from-[#23242a] to-[#0c0d0f]",
+  },
+  {
+    handle: "skazka_kg",
+    name: "Сказка",
+    niche: "Детские праздники и фотозоны · Бишкек",
+    followers: "3 940",
+    tags: ["Target", "Content"],
+    tint: "from-[#20222a] to-[#0b0c0f]",
+  },
+  {
+    handle: "english_tutor_mia",
+    name: "English with Mia",
+    niche: "Английский онлайн · IELTS и Business English",
+    followers: "1 375",
+    tags: ["Target", "SMM"],
+    tint: "from-[#1f2027] to-[#0b0c0e]",
+  },
+  {
+    handle: "chistiq_clean",
+    name: "Chistiq",
+    niche: "Профессиональный клининг · Бишкек",
+    followers: "1 134",
+    tags: ["Target", "Meta Ads"],
+    tint: "from-[#22232a] to-[#0c0d10]",
+  },
+];
+
+/* "52 тыс." -> 52000, "28,6 тыс." -> 28600, "6 421" -> 6421 */
+const parseFollowers = (s: string) => {
+  const n = parseFloat(s.replace(/\s/g, "").replace(",", ".").replace(/[^\d.]/g, ""));
+  return /тыс/.test(s) ? n * 1000 : n;
+};
+
+const TOTAL_AUDIENCE = CLIENTS.reduce((sum, c) => sum + parseFollowers(c.followers), 0);
+
+/* Aggregate figures above the client grid. Count and audience are derived from
+   CLIENTS, so they stay correct when the list changes. */
+export const CLIENT_STATS = [
+  { value: `${CLIENTS.length}`, label: "проектов в работе" },
+  { value: `${Math.round(TOTAL_AUDIENCE / 1000)} тыс.`, label: "совокупная аудитория" },
+  { value: "7", label: "ниш: от медицины до авто" },
+] as const;
 
 export type Step = {
   index: string;

@@ -6,11 +6,13 @@ const SECTIONS = [
   { id: "about", n: "01", label: "Подход" },
   { id: "services", n: "02", label: "Услуги" },
   { id: "work", n: "03", label: "Работы" },
-  { id: "process", n: "04", label: "Процесс" },
-  { id: "why", n: "05", label: "Почему" },
-  { id: "testimonials", n: "06", label: "Отзывы" },
-  { id: "faq", n: "07", label: "FAQ" },
-  { id: "contact", n: "08", label: "Контакты" },
+  { id: "sites", n: "04", label: "Сайты" },
+  { id: "clients", n: "05", label: "Клиенты" },
+  { id: "process", n: "06", label: "Процесс" },
+  { id: "why", n: "07", label: "Почему" },
+  { id: "testimonials", n: "08", label: "Отзывы" },
+  { id: "faq", n: "09", label: "FAQ" },
+  { id: "contact", n: "10", label: "Контакты" },
 ];
 
 /**

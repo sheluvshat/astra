@@ -4,6 +4,8 @@ import { Trust } from "@/components/sections/trust";
 import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
 import { Work } from "@/components/sections/work";
+import { Sites } from "@/components/sections/sites";
+import { Clients } from "@/components/sections/clients";
 import { Process } from "@/components/sections/process";
 import { Why } from "@/components/sections/why";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -68,6 +70,8 @@ export default function Home() {
         <About />
         <Services />
         <Work />
+        <Sites />
+        <Clients />
         <Process />
         <Why />
         <Testimonials />
