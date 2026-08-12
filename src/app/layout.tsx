@@ -5,6 +5,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { AmbientBackground } from "@/components/ambient-background";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { MobileCTA } from "@/components/ui/mobile-cta";
+import { Analytics } from "@/components/analytics";
 
 const display = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -71,6 +72,7 @@ export default function RootLayout({
         <AmbientBackground />
         <SmoothScroll>{children}</SmoothScroll>
         <MobileCTA />
+        <Analytics />
       </body>
     </html>
   );

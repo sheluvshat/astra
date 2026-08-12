@@ -22,6 +22,17 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+
+# Идентификаторы счётчиков. NEXT_PUBLIC_* вшиваются в бандл во время
+# `npm run build`, поэтому передаются именно как build-аргументы —
+# переменные окружения контейнера на них уже не влияют.
+ARG NEXT_PUBLIC_GA_ID=""
+ARG NEXT_PUBLIC_YM_ID=""
+ARG NEXT_PUBLIC_META_PIXEL_ID=""
+ENV NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID \
+    NEXT_PUBLIC_YM_ID=$NEXT_PUBLIC_YM_ID \
+    NEXT_PUBLIC_META_PIXEL_ID=$NEXT_PUBLIC_META_PIXEL_ID
+
 RUN npm run build
 
 # ---------- runner: minimal runtime ----------

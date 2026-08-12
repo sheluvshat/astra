@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { MaskText } from "@/components/ui/mask-text";
 import { CONTACTS } from "@/lib/content";
 import { IconTelegram, IconWhatsApp, IconMail } from "@/components/icons";
+import { trackLead, trackContactClick } from "@/lib/analytics";
 
 type Status = { type: "idle" | "ok" | "err"; msg: string };
 
@@ -40,6 +41,7 @@ export function CTA() {
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus({ type: "ok", msg: `Спасибо, ${name}! Заявка принята — свяжемся в течение дня.` });
+      trackLead(); // конверсия: цель в Метрике, событие в GA, Lead в пикселе
       form.reset();
     } catch {
       setStatus({ type: "err", msg: "Не удалось отправить. Напишите нам в Telegram или на почту." });
@@ -64,13 +66,13 @@ export function CTA() {
               <MaskText delay={0.16} className="text-fg-mute">Давайте это исправим.</MaskText>
             </h2>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
+              <a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick("telegram")} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
                 <IconTelegram width={17} height={17} /> Telegram
               </a>
-              <a href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
+              <a href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick("whatsapp")} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
                 <IconWhatsApp width={17} height={17} /> WhatsApp
               </a>
-              <a href={CONTACTS.emailUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
+              <a href={CONTACTS.emailUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick("email")} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-fg-dim transition-colors hover:border-fg/50 hover:text-fg">
                 <IconMail width={17} height={17} /> {CONTACTS.email}
               </a>
             </div>
