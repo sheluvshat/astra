@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { GA_ID, YM_ID, META_PIXEL_ID, trackPageView } from "@/lib/analytics";
+import { GA_ID, YM_ID, META_PIXEL_ID, ADS_ID, trackPageView } from "@/lib/analytics";
 
 /**
  * Подключает счётчики и досылает просмотры при клиентской навигации.
@@ -25,17 +25,21 @@ export function Analytics() {
 
   return (
     <>
-      {GA_ID && (
+      {/* Google Analytics и Google Ads делят один загрузчик gtag.js:
+          подключать его дважды нельзя, поэтому берём первый заданный id,
+          а дальше конфигурируем каждый сервис своей строкой. */}
+      {(GA_ID || ADS_ID) && (
         <>
           <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID || ADS_ID}`}
             strategy="afterInteractive"
           />
-          <Script id="ga-init" strategy="afterInteractive">
+          <Script id="gtag-init" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
-gtag('config','${GA_ID}');`}
+${GA_ID ? `gtag('config','${GA_ID}');` : ""}
+${ADS_ID ? `gtag('config','${ADS_ID}');` : ""}`}
           </Script>
         </>
       )}

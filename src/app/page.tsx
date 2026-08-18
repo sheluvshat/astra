@@ -21,13 +21,34 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      // ProfessionalService extends Organization, so this one node serves both
+      // the brand entity and the local-business signals Google reads for
+      // "услуга + город" queries.
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${SITE}/#organization`,
       name: "Astra Agency",
       url: SITE,
       email: CONTACTS.email,
+      telephone: CONTACTS.phoneE164,
       description:
         "Digital growth partner: стратегия, брендинг, разработка, контент и маркетинг в одной команде.",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: CONTACTS.address.street,
+        addressLocality: CONTACTS.address.city,
+        addressRegion: CONTACTS.address.region,
+        addressCountry: CONTACTS.address.country,
+      },
+      areaServed: { "@type": "Country", name: "Кыргызстан" },
+      knowsLanguage: ["ru", "en"],
+      priceRange: "$$",
+      serviceType: [
+        "Разработка сайтов",
+        "Брендинг и фирменный стиль",
+        "Digital-маркетинг",
+        "SMM и контент",
+        "Видеопродакшн",
+      ],
       sameAs: [CONTACTS.telegram, CONTACTS.instagram].filter(Boolean),
     },
     {

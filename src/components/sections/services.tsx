@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { SERVICES } from "@/lib/content";
+import { getServicePageByServiceId } from "@/lib/services-pages";
 import { IconArrow } from "@/components/icons";
 import { MaskText } from "@/components/ui/mask-text";
 import { Parallax } from "@/components/ui/parallax";
@@ -87,6 +89,15 @@ export function Services() {
                               <li key={d} className="rounded-full border border-line px-3 py-1 text-xs text-fg-dim">{d}</li>
                             ))}
                           </ul>
+                          {getServicePageByServiceId(s.id) && (
+                            <Link
+                              href={`/services/${getServicePageByServiceId(s.id)!.slug}`}
+                              className="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-fg-mute transition-colors hover:text-fg"
+                            >
+                              Подробнее об услуге
+                              <IconArrow className="h-4 w-4" />
+                            </Link>
+                          )}
                         </div>
                       </motion.div>
                     )}
@@ -125,6 +136,15 @@ export function Services() {
                         </li>
                       ))}
                     </ul>
+                    {getServicePageByServiceId(svc.id) && (
+                      <Link
+                        href={`/services/${getServicePageByServiceId(svc.id)!.slug}`}
+                        className="mt-7 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-fg-mute transition-colors hover:text-fg"
+                      >
+                        Подробнее об услуге
+                        <IconArrow className="h-4 w-4" />
+                      </Link>
+                    )}
                   </motion.div>
                 </AnimatePresence>
               </div>

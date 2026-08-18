@@ -375,6 +375,15 @@ export const CONTACTS = {
   emailUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`,
   telegram: "https://t.me/sheluvshat",
   whatsapp: "https://wa.me/996999888558",
+  // Same number as WhatsApp, in E.164 — used for the structured-data telephone
+  // field, which search engines expect in international format.
+  phoneE164: "+996999888558",
   instagram: "https://instagram.com/astra_agency_kg",
-  location: "Работаем удалённо · GMT+3",
+  location: "Бишкек, ул. Ибраимова 115",
+  address: {
+    street: "ул. Ибраимова, 115",
+    city: "Бишкек",
+    region: "Чуйская область",
+    country: "KG",
+  },
 };

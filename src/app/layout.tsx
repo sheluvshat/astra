@@ -36,12 +36,13 @@ export const metadata: Metadata = {
     template: "%s — Astra Agency",
   },
   description:
-    "Astra Agency объединяет стратегию, брендинг, разработку, контент и маркетинг в одной команде. Мы упаковываем и развиваем бизнес под ключ.",
+    "Digital-агентство в Бишкеке: стратегия, брендинг, разработка сайтов, контент и реклама в одной команде. Упаковываем и развиваем бизнес под ключ.",
   keywords: [
     "digital агентство", "разработка сайтов", "брендинг", "маркетинг",
     "AI автоматизация", "продакшн", "SMM", "Astra Agency",
   ],
   authors: [{ name: "Astra Agency" }],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "ru_RU",
