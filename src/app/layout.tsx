@@ -31,15 +31,20 @@ const SITE_URL = "https://astra.kg"; // TODO: replace with real production domai
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Title собран под то, как люди реально ищут: услуга + город.
+  // «Digital growth partner» — позиционирование, а не поисковый запрос,
+  // поэтому в заголовке ему не место; оно осталось на самой странице.
   title: {
-    default: "Astra Agency — digital growth partner для вашего бизнеса",
+    default: "Digital-агентство в Бишкеке: сайты, SMM, реклама — Astra",
     template: "%s — Astra Agency",
   },
   description:
-    "Digital-агентство в Бишкеке: стратегия, брендинг, разработка сайтов, контент и реклама в одной команде. Упаковываем и развиваем бизнес под ключ.",
+    "Astra Agency — digital-агентство в Бишкеке. Разработка сайтов, SMM, таргетированная реклама, брендинг и видеопродакшн в одной команде. Обсудим задачу бесплатно.",
   keywords: [
-    "digital агентство", "разработка сайтов", "брендинг", "маркетинг",
-    "AI автоматизация", "продакшн", "SMM", "Astra Agency",
+    "digital агентство Бишкек", "разработка сайтов Бишкек", "создание сайтов Кыргызстан",
+    "SMM агентство Бишкек", "таргетированная реклама Бишкек", "таргетолог Бишкек",
+    "продвижение в инстаграм Бишкек", "брендинг Бишкек", "видеопродакшн Бишкек",
+    "рекламное агентство Бишкек", "Astra Agency",
   ],
   authors: [{ name: "Astra Agency" }],
   alternates: { canonical: "/" },
@@ -48,16 +53,27 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     url: SITE_URL,
     siteName: "Astra Agency",
-    title: "Astra Agency — digital growth partner",
+    title: "Astra Agency — digital-агентство в Бишкеке",
     description:
-      "Одна команда для всей digital-системы вашего бизнеса: стратегия, бренд, сайт, контент, маркетинг, рост.",
+      "Сайты, SMM, таргетированная реклама, брендинг и видеопродакшн. Одна команда вместо десяти подрядчиков.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Astra Agency — digital growth partner",
-    description: "Одна команда для всей digital-системы вашего бизнеса.",
+    title: "Astra Agency — digital-агентство в Бишкеке",
+    description: "Сайты, SMM, реклама и брендинг в одной команде.",
   },
-  robots: { index: true, follow: true },
+  // Подтверждение прав в Search Console и Вебмастере. Без него нельзя
+  // отправить карту сайта и увидеть, по каким запросам приходят люди.
+  // Коды берутся из панелей и кладутся в .env как обычные переменные.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
 };
 
 export default function RootLayout({

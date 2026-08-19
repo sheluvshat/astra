@@ -39,6 +39,9 @@ const jsonLd = {
         addressRegion: CONTACTS.address.region,
         addressCountry: CONTACTS.address.country,
       },
+      // Next генерирует это изображение из opengraph-image.tsx
+      logo: `${SITE}/opengraph-image`,
+      image: `${SITE}/opengraph-image`,
       areaServed: { "@type": "Country", name: "Кыргызстан" },
       knowsLanguage: ["ru", "en"],
       priceRange: "$$",
